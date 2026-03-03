@@ -1,0 +1,3 @@
+
+// Neo API Documentation Hub
+Route::get('/documentation', [NeoDocumentationController::class, 'index'])->name('neo.documentation');

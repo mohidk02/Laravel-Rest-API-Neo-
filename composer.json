@@ -1,0 +1,51 @@
+{
+    "name": "neoapi/laravel-neo-api",
+    "description": "Laravel API scaffolding framework with CRUD, search, actions, and auto-documentation",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "api",
+        "crud",
+        "scaffolding",
+        "rest"
+    ],
+    "authors": [
+        {
+            "name": "Neo API",
+            "email": "hello@neoapi.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/console": "^10.0|^11.0|^12.0",
+        "illuminate/database": "^10.0|^11.0|^12.0",
+        "illuminate/http": "^10.0|^11.0|^12.0",
+        "illuminate/routing": "^10.0|^11.0|^12.0",
+        "illuminate/pipeline": "^10.0|^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "NeoApi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NeoApi\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "NeoApi\\NeoApiServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

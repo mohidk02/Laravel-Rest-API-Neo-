@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Validators\{{version_namespace}};
+
+use App\Http\Validators\NeoValidator;
+
+class {{validator}} implements NeoValidator
+{
+    public function storeRules(): array
+    {
+        return [
+{{store_rules}}
+        ];
+    }
+
+    public function storeMessages(): array
+    {
+        return [
+            // 'field.rule' => 'Custom message',
+        ];
+    }
+
+    public function updateRules(): array
+    {
+        return [
+{{update_rules}}
+        ];
+    }
+
+    public function updateMessages(): array
+    {
+        return [
+            // 'field.rule' => 'Custom message',
+        ];
+    }
+}

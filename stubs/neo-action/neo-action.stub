@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Actions\{{version_namespace}};
+
+use App\Http\Actions\NeoAction;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class {{name}} extends NeoAction
+{
+    public function rules(): array
+    {
+        return [
+            // Define validation rules here
+        ];
+    }
+
+    public function handle(Request $request): JsonResponse
+    {
+        // Implement your action logic here
+
+        return $this->ok();
+    }
+}

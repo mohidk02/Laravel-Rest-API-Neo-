@@ -1,0 +1,8 @@
+<?php
+
+use App\Http\NeoRoutes;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth:sanctum'])->prefix('{{version_folder}}')->group(function () {
+    // {{version_folder}} API routes
+});

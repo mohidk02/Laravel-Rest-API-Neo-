@@ -1,0 +1,156 @@
+<?php
+
+use App\Models\{{model}};
+use App\Models\Admin;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
+use Laravel\Sanctum\Sanctum;
+
+uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->admin = Admin::factory()->create();
+    Sanctum::actingAs($this->admin, ['*']);
+
+    Gate::before(fn () => true);
+});
+
+describe('{{model}} API - Index', function () {
+    it('returns a list of {{model_plural}}', function () {
+        {{model}}::factory()->count(3)->create();
+
+        $response = $this->getJson('/api/{{route_prefix}}');
+
+        expect($response->status())->toBe(200);
+        expect($response->json('data'))->toHaveCount(3);
+    });
+
+    it('returns filtered fields when select is provided', function () {
+        {{model}}::factory()->create();
+
+        $response = $this->getJson('/api/{{route_prefix}}?select=id,created_at');
+
+        expect($response->status())->toBe(200);
+        expect($response->json('data.0'))->toHaveKeys(['id', 'created_at']);
+    });
+});
+
+describe('{{model}} API - Search', function () {
+    it('searches {{model_plural}} with filters', function () {
+        {{model}}::factory()->count(5)->create();
+
+        $response = $this->postJson('/api/{{route_prefix}}/search', [
+            'filters' => [],
+        ]);
+
+        expect($response->status())->toBe(200);
+        expect($response->json('data'))->toBeArray();
+    });
+
+    it('returns only selected fields', function () {
+        {{model}}::factory()->create();
+
+        $response = $this->postJson('/api/{{route_prefix}}/search', [
+            'select' => ['id', 'created_at'],
+        ]);
+
+        expect($response->status())->toBe(200);
+        expect($response->json('data.0'))->toHaveKeys(['id', 'created_at']);
+    });
+
+    it('applies sorting', function () {
+        {{model}}::factory()->count(3)->create();
+
+        $response = $this->postJson('/api/{{route_prefix}}/search', [
+            'sort' => [['field' => 'id', 'direction' => 'desc']],
+        ]);
+
+        expect($response->status())->toBe(200);
+    });
+
+    it('returns 422 for invalid sort field', function () {
+        $response = $this->postJson('/api/{{route_prefix}}/search', [
+            'sort' => [['field' => 'nonexistent_column', 'direction' => 'asc']],
+        ]);
+
+        expect($response->status())->toBe(422);
+    });
+
+    it('returns 422 for invalid filter operator', function () {
+        $response = $this->postJson('/api/{{route_prefix}}/search', [
+            'filters' => [['field' => 'id', 'operator' => 'invalid', 'value' => 1]],
+        ]);
+
+        expect($response->status())->toBe(422);
+    });
+});
+
+describe('{{model}} API - Store', function () {
+    it('creates a new {{model_variable}}', function () {
+        $data = {{model}}::factory()->make()->toArray();
+
+        $response = $this->postJson('/api/{{route_prefix}}', $data);
+
+        expect($response->status())->toBe(201);
+        expect($response->json('data.id'))->toBeInt();
+    });
+
+    it('returns validation errors for invalid data', function () {
+        $response = $this->postJson('/api/{{route_prefix}}', []);
+
+        expect($response->status())->toBe(422);
+    });
+});
+
+describe('{{model}} API - Show', function () {
+    it('returns a single {{model_variable}}', function () {
+        ${{model_variable}} = {{model}}::factory()->create();
+
+        $response = $this->getJson("/api/{{route_prefix}}/{${{model_variable}}->id}");
+
+        expect($response->status())->toBe(200);
+        expect($response->json('data.id'))->toBe(${{model_variable}}->id);
+    });
+
+    it('returns 404 for non-existent {{model_variable}}', function () {
+        $response = $this->getJson('/api/{{route_prefix}}/99999');
+
+        expect($response->status())->toBe(404);
+    });
+});
+
+describe('{{model}} API - Update', function () {
+    it('updates an existing {{model_variable}}', function () {
+        ${{model_variable}} = {{model}}::factory()->create();
+        $update_data = {{model}}::factory()->make()->toArray();
+
+        $response = $this->putJson("/api/{{route_prefix}}/{${{model_variable}}->id}", $update_data);
+
+        expect($response->status())->toBe(200);
+    });
+});
+
+describe('{{model}} API - Destroy', function () {
+    it('deletes an existing {{model_variable}}', function () {
+        ${{model_variable}} = {{model}}::factory()->create();
+
+        $response = $this->deleteJson("/api/{{route_prefix}}/{${{model_variable}}->id}");
+
+        expect($response->status())->toBe(200);
+    });
+
+    it('returns 404 when deleting non-existent {{model_variable}}', function () {
+        $response = $this->deleteJson('/api/{{route_prefix}}/99999');
+
+        expect($response->status())->toBe(404);
+    });
+});
+
+describe('{{model}} API - Actions', function () {
+    it('returns 404 for non-existent action', function () {
+        $response = $this->postJson('/api/{{route_prefix}}/actions/non-existent-action');
+
+        expect($response->status())->toBe(404);
+        expect($response->json('response'))->toBe('error');
+    });
+});

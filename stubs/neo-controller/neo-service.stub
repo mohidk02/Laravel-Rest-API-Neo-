@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Http\Services\{{version_namespace}};
+
+use App\Http\Services\NeoService;
+use App\Models\{{model}};
+
+class {{service}} extends NeoService
+{
+    protected ?string $model = {{model}}::class;
+}

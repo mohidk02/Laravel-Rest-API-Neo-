@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers\{{version_namespace}};
+
+use App\Http\Controllers\NeoController;
+use App\Http\Resources\{{version_namespace}}\{{resource}};
+use App\Http\Services\{{version_namespace}}\{{service}};
+use App\Http\Validators\{{version_namespace}}\{{validator}};
+use App\Models\{{model}};
+
+class {{controller}} extends NeoController
+{
+    protected ?string $model = {{model}}::class;
+
+    protected ?string $resource = {{resource}}::class;
+
+    protected ?string $validator = {{validator}}::class;
+
+    public function __construct({{service}} $service)
+    {
+        parent::__construct($service);
+    }
+
+    protected function includes(): array
+    {
+        return [];
+    }
+
+    protected function allowedIncludes(): array
+    {
+        return ['*'];
+    }
+
+    protected function allowedSorts(): array
+    {
+        return ['*'];
+    }
+
+    protected function allowedFilters(): array
+    {
+        return ['*'];
+    }
+
+    protected function allowedScopes(): array
+    {
+        return [];
+    }
+
+    protected function actions(): array
+    {
+        return [
+            // 'send-notification' => \App\Actions\{{version_namespace}}\{{model}}\SendNotification::class,
+        ];
+    }
+}

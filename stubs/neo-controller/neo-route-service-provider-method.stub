@@ -1,0 +1,16 @@
+
+    protected function loadVersionedRoutes(): void
+    {
+        $routes_path = base_path('routes');
+        $directories = glob("{$routes_path}/v*/", GLOB_ONLYDIR);
+
+        foreach ($directories as $directory) {
+            $api_file = "{$directory}api.php";
+
+            if (file_exists($api_file)) {
+                Route::middleware('api')
+                    ->prefix('api')
+                    ->group($api_file);
+            }
+        }
+    }
